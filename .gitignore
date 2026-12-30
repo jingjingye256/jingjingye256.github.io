@@ -1,0 +1,14 @@
+# 依赖与构建产物：不进仓库，由 GitHub Actions 现装现构建
+node_modules/
+dist/
+.astro/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 环境变量（永远别提交）
+.env
+.env.*

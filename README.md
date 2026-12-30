@@ -1,59 +1,73 @@
-# TJX · 个人博客
+# 夜航 · 个人博客
 
-一个纯静态的个人博客：`index.html` 负责结构与样式，`data.js` 负责全部内容，原生 JS，没有构建步骤，也没有后端和数据库。
+Astro 5 静态站点，每篇文章一个独立页面（`/posts/<slug>/`），带 RSS 与 sitemap，构建产物是纯静态 HTML，没有后端和数据库。
 
-线上地址（开启 GitHub Pages 后生效）：`https://jingjingye256.github.io`
+线上地址（Pages 切到 GitHub Actions 后生效）：`https://jingjingye256.github.io`
 
-## 文件结构
+> 里面不写真实姓名、学校、地址、公司名称与任职时段；正文里不要放密钥、密码、真实个人信息（访客右键就能看到源码）。
 
-| 文件 | 作用 |
-| --- | --- |
-| `index.html` | 页面结构、CSS、入口页 canvas 动效、hash 路由 |
-| `data.js` | 所有文案与文章（PROFILE + POSTS） |
-| `README.md` | 本说明 |
+## 目录结构
 
-## 改内容
-
-只需要改 `data.js`，不用碰 `index.html`。
-
-- 改名字、简介、技能标签：改开头的 `PROFILE`
-  - `name`：站点上显示的名字（目前是缩写）
-  - `brand`：左上角与入口页的品牌文字
-  - `avatarText`：头像圆里的字
-  - `role`：头像下的专业/方向一行
-  - `geo`：留空则不显示地点，填了就显示在地点行
-  - `tagline` / `intro`：左卡一句话与中间大卡的介绍
-  - `about`：关于页的段落数组
-  - `timeline`：关于页右侧时间线（`t` 时间、`h` 标题、`d` 说明）
-  - `contacts`：联系方式（`value` 写“待填”就不展示真实信息）
-- 加一篇文章：往 `POSTS` 数组里加一个对象
-
-```js
-{
-  slug: "my-new-post",       // 用在地址栏 #/post/my-new-post
-  title: "标题",
-  date: "2026-12-30",
-  cat: "技术复盘",
-  tags: ["LangGraph", "Agent"],
-  excerpt: "列表页显示的一两句话摘要",
-  body: `<p>正文，直接写 HTML 标签</p>`
-}
+```
+.
+├─ astro.config.mjs        # site 域名、sitemap、代码高亮主题
+├─ package.json
+├─ src
+│  ├─ data/site.ts         # 站名、简介、技能、关于页、时间线、联系方式
+│  ├─ styles/global.css    # 全站样式（明暗主题变量都在开头）
+│  ├─ layouts/Base.astro   # 公共壳：顶栏、页脚、主题切换
+│  ├─ content
+│  │  ├─ config.ts         # 文章 frontmatter 字段校验
+│  │  └─ posts/*.md        # 每篇文章一个文件
+│  └─ pages
+│     ├─ index.astro       # / 入口页（粒子聚字）
+│     ├─ home.astro        # /home/ 三栏主页
+│     ├─ posts/index.astro # /posts/ 列表（关键词+标签筛选）
+│     ├─ posts/[...slug].astro  # 每篇详情
+│     ├─ about.astro       # /about/
+│     └─ rss.xml.js        # /rss.xml
+└─ .github/workflows/deploy.yml  # push 后自动构建并发布到 Pages
 ```
 
-## 两种更新方式
+## 写一篇新文章
 
-1. 网页上改：打开仓库里对应的文件 → 右上角铅笔图标 → 改完点 Commit changes。一两分钟后自动重新发布。
-2. 本地改：克隆仓库，改完 `git add . && git commit -m "update" && git push`。几十秒后网站自动更新。
+在 `src/content/posts/` 新建 `my-post.md`，文件名就是网址（`/posts/my-post/`）：
 
-## 上线（GitHub Pages，只需做一次）
+```markdown
+---
+title: '文章标题'
+date: 2026-12-30
+cat: '技术复盘'
+tags: ['LangGraph', 'Agent']
+excerpt: '列表页显示的一两句话摘要'
+---
 
-仓库 → Settings → Pages → Source 选 `Deploy from a branch` → Branch 选 `main`、目录选 `/ (root)` → Save。
+正文用 Markdown 写，代码块用三个反引号。
+```
 
-- 地址：`https://jingjingye256.github.io`（仓库名必须恰好等于 `<用户名>.github.io` 才能拿到这个根地址）
-- 首次开启可能要等 1–2 分钟，期间访问 404 属于正常构建中
-- 绑定自己的域名：买域名后在 Pages 里填 Custom domain，域名商那边加一条 CNAME 指向 `jingjingye256.github.io`
+保存 → 提交 → 一两分钟后线上就有了。日期、标签、分类、篇数、RSS 全自动，不用改其他文件。
 
-## 提醒
+## 本地预览
 
-- 静态站的源码对访客是公开的（右键就能看），**不要把密钥、密码、真实个人信息写进任何前端文件**。
-- 内容里只用缩写、项目描述和可公开的技术细节，不写真实姓名、学校、地址、公司名称与任职时段。
+需要 Node 20+：
+
+```bash
+npm install      # 首次
+npm run dev      # 本地开发，默认 http://localhost:4321
+npm run build    # 构建到 dist/
+npm run preview  # 预览构建结果
+```
+
+## 部署（只需做一次）
+
+1. 仓库 → **Settings → Pages**
+2. **Build and deployment → Source** 选 **GitHub Actions**（不要再选 Deploy from a branch）
+3. 回到 **Actions** 标签页，能看到 `Deploy to GitHub Pages` 在跑；跑完打开 `https://jingjingye256.github.io`
+
+之后每次 push 到 `main`，Actions 会自动 `npm install` → `npm run build` → 发布 `dist`，几十秒到两分钟。
+
+> 如果 Pages 之前选的是“Deploy from a branch”，GitHub 会跑一条叫 `pages build and deployment` 的 Jekyll 流水线，它不认 Astro 源码，会报错。把 Source 改成 **GitHub Actions** 以后，这条 Jekyll 流水线就不再跑了。
+
+## 绑定自己的域名（可选）
+
+买域名后：Pages → Custom domain 填域名，域名商那边加 CNAME 指向 `jingjingye256.github.io`；同时把 `astro.config.mjs` 里的 `site` 改成新域名，RSS 和 sitemap 的绝对地址才正确。
