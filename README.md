@@ -1,67 +1,78 @@
 # jingjingye256.github.io
 
-个人博客，纯静态单文件站。
+汤家烜的个人博客，纯静态双文件站。
 
-## 它是什么
+## 文件结构
 
-- `index.html`：整个网站就这一个文件，CSS 和 JS 都写在里面
-- 没有后端、没有数据库、没有构建步骤，浏览器直接打开就能看
-- 入口页（星尘 + 粒子聚字）→ 主页三栏 → 文章列表/详情 → 关于，用 `#` 路由切换视图
+| 文件 | 放什么 |
+| --- | --- |
+| `index.html` | 页面结构、样式、路由与动效（一般不用改） |
+| `data.js` | 全部内容：姓名、简介、时间线、联系方式、文章 |
+| `README.md` | 本说明 |
 
-## 怎么改成自己的
+没有构建步骤、没有后端、没有数据库，浏览器直接打开就能看。
 
-用浏览器打开 `index.html`，搜索下面几个关键字逐个替换：
+## 日常改内容：只改 data.js
 
-| 搜什么 | 改成什么 | 在哪 |
-| --- | --- | --- |
-| `你的名字` | 你的名字或昵称 | 标题、导航、主页、页脚各处 |
-| `POSTS = [` | 往下找，按同样格式加文章 | JS 里第一个入口 |
-| `PROFILE = {` | 改简介、极客画像标签、技术栈 | 紧跟 POSTS 后面 |
-| `class="avatar"` | 头像是首字占位，想换真图改这里 | 主页左栏 |
+### 1. 改个人信息
 
-一篇文章的模板：
+打开 `data.js`，最上面就是 `PROFILE`：
+
+| 字段 | 含义 |
+| --- | --- |
+| `name` / `brand` / `avatarText` | 名字、导航里的品牌名、头像上的字 |
+| `role` / `geo` / `tagline` | 身份、城市、一句话介绍 |
+| `intro` | 主页大卡里的那段介绍 |
+| `tags` | 左栏“极客画像”的标签 |
+| `stack` | 右栏技术栈，格式 `[名字, 备注]` |
+| `about` | 关于页的正文段落数组 |
+| `timeline` | 关于页时间线，`t` 时间 / `h` 标题 / `d` 说明 |
+| `contacts` | 联系方式，`value` 是显示文字，`href` 是跳转链接 |
+
+### 2. 加一篇文章
+
+在 `POSTS` 数组**最前面**插一条（最新的排最上面）：
 
 ```js
 {
-  slug: "post-url",            // 地址会变成 #/post/post-url
+  slug: "post-url",            // 地址会变成 #/post/post-url，只能用英文和连字符
   title: "文章标题",
   date: "2026-12-30",
   cat: "分类",
   tags: ["标签1", "标签2"],
-  excerpt: "列表中显示的两行摘要。",
-  body: `<p>正文，可以直接写 HTML。</p>
+  excerpt: "列表里显示的两行摘要。",
+  body: `<p>正文，直接写 HTML。</p>
 <h2>小标题</h2>
 <p>段落。</p>`
 }
 ```
 
-## 怎么上线（只需做一次）
+正文里可用的标签：`<h2>` 小标题、`<p>` 段落、`<ul><li>` 列表、`<pre>` 代码块、`<blockquote>` 引言、行内 `<code>` 行内代码。
 
-1. 打开仓库 **Settings** → 左侧 **Pages**
+## 上线（只需做一次）
+
+1. 仓库 **Settings** → 左侧 **Pages**
 2. **Source** 选 `Deploy from a branch`
-3. **Branch** 选 `main`，目录选 `/ (root)`，点 **Save**
+3. **Branch** 选 `main`，目录选 `/ (root)`，**Save**
 4. 等 1 分钟，访问 https://jingjingye256.github.io
 
-之后每次改完文件提交，网站会自己在几十秒内更新，不用再动 Pages 设置。
+之后每次提交，网站会自己在几十秒内更新。
 
-## 以后怎么改内容（两种方式）
+## 两种修改方式
 
-**方式一：网页上改（不用装任何东西）**
+**网页上改（不装任何东西）**：仓库里点开 `data.js` → 右上角铅笔 → 改 → `Commit changes`。
 
-打开仓库里的 `index.html` → 右上角铅笔图标 → 改 → 底部 Commit changes。
-
-**方式二：本地改，push 上去**
+**本地改后 push**：
 
 ```bash
 git clone https://github.com/jingjingye256/jingjingye256.github.io.git
 cd jingjingye256.github.io
-# 改 index.html
+# 改 data.js
 git add .
-git commit -m "add: 新文章"
+git commit -m "post: 新文章"
 git push
 ```
 
-## 以后想升级成真正的博客系统
+## 以后想升级
 
-这套单文件站的短板是：文章一多就得手改数组，没有 Markdown、没有 RSS。
-到时候可以换成 Astro + Fuwari：文章写成 `.md` 丢进 `src/content/posts/`，构建时自动出列表和归档，页面风格可以做得跟这类站一模一样。
+文章多了可以换成 Astro + Fuwari：文章写成 `.md` 丢进 `src/content/posts/`，构建时自动出列表和归档。现有的 `data.js` 内容可以直接搬成 Markdown。
