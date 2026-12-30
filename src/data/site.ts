@@ -67,6 +67,11 @@ export const SITE = {
   ]
 };
 
+// 内容集合里 post.id 带 .md 后缀，URL 里要去掉：langgraph-interrupt.md -> langgraph-interrupt
+export function postSlug(id: string): string {
+  return id.replace(/\.md$/, '');
+}
+
 export function zhDate(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');

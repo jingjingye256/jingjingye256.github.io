@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, zhDate } from '../data/site';
+import { SITE, zhDate, postSlug } from '../data/site';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('posts')).sort(
@@ -70,7 +70,7 @@ const catCount = new Set(posts.map((p) => p.data.cat)).size;
         </div>
         <div class="post-list">
           {latest.map((p) => (
-            <a class="post-item" href={`/posts/${p.id}/`}>
+            <a class="post-item" href={`/posts/${postSlug(p.id)}/`}>
               <div class="post-meta">
                 <span>{zhDate(p.data.date)}</span>
                 <span class="cat">{p.data.cat}</span>

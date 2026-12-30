@@ -1,12 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { SITE, zhDate } from '../../data/site';
+import { SITE, zhDate, postSlug } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
   return posts.map((post) => ({
-    params: { slug: post.id },
+    params: { slug: postSlug(post.id) },
     props: { post }
   }));
 }

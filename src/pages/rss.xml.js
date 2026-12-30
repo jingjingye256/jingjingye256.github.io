@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
-import { SITE } from '../data/site';
+import { SITE, postSlug } from '../data/site';
 
 export async function GET(context) {
   const posts = (await getCollection('posts')).sort(
@@ -16,7 +16,7 @@ export async function GET(context) {
       title: post.data.title,
       pubDate: post.data.date,
       description: post.data.excerpt,
-      link: `/posts/${post.id}/`
+      link: `/posts/${postSlug(post.id)}/`
     }))
   });
 }

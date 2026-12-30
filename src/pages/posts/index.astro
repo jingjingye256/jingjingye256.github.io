@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { zhDate } from '../../data/site';
+import { zhDate, postSlug } from '../../data/site';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('posts')).sort(
@@ -31,7 +31,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
     {posts.map((p) => (
       <a
         class="post-item"
-        href={`/posts/${p.id}/`}
+        href={`/posts/${postSlug(p.id)}/`}
         data-tags={p.data.tags.join(',')}
         data-text={`${p.data.title} ${p.data.excerpt} ${p.data.tags.join(' ')}`.toLowerCase()}
       >
