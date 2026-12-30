@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>汤家烜 · 个人博客</title>
-<meta name="description" content="汤家烜的个人博客 · AI 应用开发、Agent 编排与数据相关复盘">
-<meta name="author" content="汤家烜">
-<meta property="og:title" content="汤家烜 · 个人博客">
-<meta property="og:description" content="AI 应用开发、Agent 编排与数据相关复盘">
+<title>TJX · 个人博客</title>
+<meta name="description" content="AI 应用开发、Agent 编排与数据相关的复盘笔记">
+<meta property="og:title" content="TJX · 个人博客">
+<meta property="og:description" content="AI 应用开发、Agent 编排与数据相关的复盘笔记">
 <meta property="og:type" content="website">
 <style>
 /* ===== 全局变量与基础 ===== */
@@ -390,7 +389,7 @@ body.light .article pre{background:#0f1a2c}
 <div id="cover">
   <canvas id="coverCanvas" class="cover-canvas"></canvas>
   <header class="cover-topbar">
-    <div class="cover-brand"><span class="cover-brand-dot"></span><span data-brand>汤家烜 · BLOG</span></div>
+    <div class="cover-brand"><span class="cover-brand-dot"></span><span data-brand>TJX · BLOG</span></div>
     <div class="cover-coord">PORTFOLIO / 2026</div>
   </header>
   <section class="cover-hero">
@@ -414,7 +413,7 @@ body.light .article pre{background:#0f1a2c}
 <div id="app" class="hidden">
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#/home"><span class="brand-dot"></span><span class="txt" data-brand>汤家烜 · BLOG</span></a>
+      <a class="brand" href="#/home"><span class="brand-dot"></span><span class="txt" data-brand>TJX · BLOG</span></a>
       <nav class="nav" id="nav">
         <a data-route="home" href="#/home">主页</a>
         <a data-route="posts" href="#/posts">文章</a>
@@ -432,7 +431,7 @@ body.light .article pre{background:#0f1a2c}
   </header>
   <main class="wrap" id="view"></main>
   <footer class="footer">
-    <div>© 2026 <span data-name>汤家烜</span> · 静态托管，无后端</div>
+    <div>© 2026 <span data-name>TJX</span> · 静态托管，无后端</div>
     <div style="margin-top:6px">用 <a href="#/about">一点好奇心</a> 和 <a href="#/posts">一些笔记</a> 搭起来的地方</div>
   </footer>
 </div>
@@ -687,10 +686,7 @@ function renderHome(){
         <div class="hi">HELLO, I'M</div>
         <h1>${PROFILE.name}</h1>
         <div class="role">${PROFILE.role}</div>
-        <div class="loc">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-          ${PROFILE.geo}
-        </div>
+        ${PROFILE.geo ? `<div class="loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>${PROFILE.geo}</div>` : ''}
         <div class="tagline">${PROFILE.tagline}</div>
       </div>
       <a class="contact-btn" href="mailto:${contact}">
