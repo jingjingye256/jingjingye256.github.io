@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE, zhDate } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.excerpt}>
+  <article class="article">
+    <a class="back" href="/posts/">← 返回文章列表</a>
+    <h1>{post.data.title}</h1>
+    <div class="am">
+      <span>{zhDate(post.data.date)}</span>
+      <span>·</span>
+      <span>{post.data.cat}</span>
+      <span>·</span>
+      <span>{post.data.tags.map((t) => `#${t}`).join(' ')}</span>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <div class="footnote">
+      本文由 {SITE.name} 整理，转载请注明出处。
+    </div>
+
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn ghost" href="/posts/">← 全部文章</a>
+      <a class="btn ghost" href="/rss.xml">订阅 RSS</a>
+    </div>
+  </article>
+</Base>

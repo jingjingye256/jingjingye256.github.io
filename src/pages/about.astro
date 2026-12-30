@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts');
+---
+
+<Base title="关于">
+  <div class="about-grid">
+    <div class="card" style="padding:26px">
+      <h2>关于我</h2>
+      {SITE.about.map((t) => <p>{t}</p>)}
+
+      <h2 style="margin-top:26px">这个站怎么做的</h2>
+      <p>{SITE.siteNote}</p>
+      <p style="font-size:13px;color:var(--dim-2)">
+        页面：<a href="/home/" style="color:var(--accent)">主页</a> ·
+        <a href="/posts/" style="color:var(--accent)">文章</a> ·
+        <a href="/rss.xml" style="color:var(--accent)">RSS</a>。
+        目前 {posts.length} 篇文章，全部是 src/content/posts/ 下的 Markdown 文件。
+      </p>
+    </div>
+
+    <aside>
+      <div class="card">
+        <div class="card-label">TIMELINE</div>
+        <div class="timeline">
+          {SITE.timeline.map((item) => (
+            <div class="tl-item">
+              <div class="t">{item.t}</div>
+              <div class="h">{item.h}</div>
+              <div class="d">{item.d}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px" id="contact">
+        <div class="card-label">CONTACT</div>
+        <div class="stack">
+          {SITE.contacts.map((c) => (
+            c.href
+              ? <a class="stack-item" href={c.href} target="_blank" rel="noopener">
+                  <em>{c.icon}</em><span>{c.label}：{c.value}</span>
+                </a>
+              : <div class="stack-item">
+                  <em>{c.icon}</em><span>{c.label}：{c.value}</span>
+                </div>
+          ))}
+        </div>
+      </div>
+    </aside>
+  </div>
+</Base>

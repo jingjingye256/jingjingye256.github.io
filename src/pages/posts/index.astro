@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import { zhDate } from '../../data/site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+---
+
+<Base title="文章" description="全部文章，按时间倒序，可按关键词与标签筛选">
+  <div class="page-head">
+    <h2>文章</h2>
+    <p>共 {posts.length} 篇 · 按时间倒序 · 可按关键词和标签筛选</p>
+  </div>
+
+  <div class="search-row">
+    <label class="search-box">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--dim-2)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q" placeholder="搜索标题、摘要或标签…" />
+    </label>
+  </div>
+
+  <div class="chips" style="margin-bottom:18px" id="tagRow">
+    <span class="chip sel" data-tag="">全部</span>
+    {tags.map((t) => <span class="chip" data-tag={t}>{t}</span>)}
+  </div>
+
+  <div class="post-list" id="list">
+    {posts.map((p) => (
+      <a
+        class="post-item"
+        href={`/posts/${p.id}/`}
+        data-tags={p.data.tags.join(',')}
+        data-text={`${p.data.title} ${p.data.excerpt} ${p.data.tags.join(' ')}`.toLowerCase()}
+      >
+        <div class="post-meta">
+          <span>{zhDate(p.data.date)}</span>
+          <span class="cat">{p.data.cat}</span>
+        </div>
+        <h4>{p.data.title}</h4>
+        <p>{p.data.excerpt}</p>
+        <div class="post-tags">{p.data.tags.map((t) => <span>{t}</span>)}</div>
+      </a>
+    ))}
+  </div>
+
+  <div class="empty" id="empty" style="display:none">没有匹配的文章，换个关键词试试。</div>
+
+  <script is:inline>
+    (function () {
+      var q = '';
+      var tag = '';
+      var items = Array.prototype.slice.call(document.querySelectorAll('#list .post-item'));
+      var empty = document.getElementById('empty');
+      var input = document.getElementById('q');
+      var tagRow = document.getElementById('tagRow');
+
+      function apply() {
+        var shown = 0;
+        items.forEach(function (el) {
+          var okTag = !tag || (el.dataset.tags || '').split(',').indexOf(tag) > -1;
+          var okQ = !q || (el.dataset.text || '').indexOf(q) > -1;
+          var ok = okTag && okQ;
+          el.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        empty.style.display = shown ? 'none' : 'block';
+      }
+
+      input.addEventListener('input', function () {
+        q = input.value.trim().toLowerCase();
+        apply();
+      });
+
+      tagRow.addEventListener('click', function (e) {
+        var chip = e.target.closest('.chip');
+        if (!chip) return;
+        tag = chip.dataset.tag || '';
+        tagRow.querySelectorAll('.chip').forEach(function (c) {
+          c.classList.toggle('sel', c === chip);
+        });
+        apply();
+      });
+    })();
+  </script>
+</Base>
